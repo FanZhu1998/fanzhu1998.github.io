@@ -4,6 +4,25 @@ Personal site for **Fan Zhu** — Associate Portfolio Manager at an asset manage
 
 **Live:** https://fanzhu1998.github.io/
 
+## Disclosures
+
+This is a personal professional portfolio and educational website. Views expressed
+are my own and do not represent the views of, or imply endorsement by, any current
+or former employer.
+
+Content is provided for informational and educational purposes and does not
+constitute investment, legal, or tax advice, a recommendation, or an offer or
+solicitation to buy or sell securities. No investment advisory services are offered
+through this website.
+
+Animated backgrounds use synthetic data and simplified models for illustration;
+they do not display live market data, client holdings, or actual investment
+performance. In the animation documentation below, **live** means generated in
+the browser as the page runs. Academic research results describe historical
+experiments and should not be interpreted as investment returns or assurances of
+future predictive accuracy. The animated research background illustrates the
+method; it does not reproduce the fitted thesis model or its reported results.
+
 ---
 
 ## Stack
@@ -701,6 +720,25 @@ Section eyebrows (`01 — About`) and card labels (`/ 01`) are **generated**, ne
 typed. An eyebrow or card label opts in with `data-auto` and leaves its own text
 empty; one that carries real text (`Method`, `/ MAY 2022`) simply omits the
 attribute and is skipped by the counter.
+
+## Liquid glass narrative tiles
+
+`assets/css/liquid-glass.css` is an optional presentation layer loaded after the
+original stylesheet. A tile opts in with `data-glass` and a first child
+`<span class="glass-pane" aria-hidden="true"></span>`. Keep the pane decorative;
+it never receives pointer input, and the existing links stay interactive.
+
+The layer uses translucent fills, a 6px backdrop blur and a masked 1px rim.
+Tune the local `--glass-*` tokens rather than shared theme/chart colors. Tile
+padding, text widths, grid gaps and section heights stay unchanged because the
+visualizations depend on those dimensions. About and Toolkit retain backing
+where the original cards already masked a chart. The featured research paper
+opts in only on its narrative header; figures and disclosures keep their
+original surfaces. Do not apply glass to a canvas or a figure ancestor.
+
+Dark/light themes, reduced transparency, reduced motion, forced colors and a
+no-backdrop-filter fallback are scoped in the same file. No extra JavaScript,
+dependencies or network requests are needed.
 
 ## Licence
 

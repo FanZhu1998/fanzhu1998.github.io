@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400..700&family=Libre+Franklin:wght@300..800&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/liquid-glass.css">
 
 <script>
   /* Set the theme before first paint so there is no flash. */
@@ -144,7 +145,7 @@
     </div>
 
     <div class="grid-3">
-      <article class="card reveal">
+      <article class="card reveal" data-glass><span class="glass-pane" aria-hidden="true"></span>
         <p class="card__num" data-auto></p>
         <h3>Portfolio Construction</h3>
         <p>
@@ -155,7 +156,7 @@
         </p>
       </article>
 
-      <article class="card reveal">
+      <article class="card reveal" data-glass><span class="glass-pane" aria-hidden="true"></span>
         <p class="card__num" data-auto></p>
         <h3>Quantitative Research</h3>
         <p>
@@ -166,7 +167,7 @@
         </p>
       </article>
 
-      <article class="card reveal">
+      <article class="card reveal" data-glass><span class="glass-pane" aria-hidden="true"></span>
         <p class="card__num" data-auto></p>
         <h3>Systems &amp; AI</h3>
         <p>
@@ -261,7 +262,7 @@
     </div>
 
     <article class="paper reveal">
-      <div class="paper__head">
+      <div class="paper__head" data-glass><span class="glass-pane" aria-hidden="true"></span>
         <p class="paper__venue">Honors Thesis &middot; UNC Chapel Hill Economics &middot; May 2020</p>
         <h3 class="paper__title">Market Regime Forecasting using Correlation Networks and Machine Learning Classifiers</h3>
         <p class="paper__authors">
@@ -284,6 +285,8 @@
         <p class="paper__caveat">
           <strong>Small-sample result.</strong> The 48 evaluated regimes leave wide uncertainty around
           the headline accuracy, so the pattern matters more than the point estimate.
+          These historical academic classification results do not measure investment returns or
+          assure future predictive accuracy.
         </p>
 
         <p class="paper__link">
@@ -572,7 +575,7 @@
          ================================================================== -->
     <div class="entries">
 
-      <article class="entry reveal">
+      <article class="entry reveal" data-glass><span class="glass-pane" aria-hidden="true"></span>
         <p class="entry__meta">Applied research &middot; Asset Management Firm</p>
         <h3 class="entry__title">Scenario summarisation for PM&ndash;advisor communication</h3>
         <p class="entry__desc">
@@ -586,7 +589,7 @@
         </div>
       </article>
 
-      <article class="entry reveal">
+      <article class="entry reveal" data-glass><span class="glass-pane" aria-hidden="true"></span>
         <p class="entry__meta">Applied research &middot; Internal GenAI Hackathon</p>
         <h3 class="entry__title">LLM framework for fundamental credit risk</h3>
         <p class="entry__desc">
@@ -602,7 +605,7 @@
         </div>
       </article>
 
-      <article class="entry reveal">
+      <article class="entry reveal" data-glass><span class="glass-pane" aria-hidden="true"></span>
         <p class="entry__meta">Academic &middot; Duke University</p>
         <h3 class="entry__title">Teaching &amp; research assistantships</h3>
         <p class="entry__desc">
@@ -637,7 +640,7 @@
     </div>
 
     <div class="build-groups">
-      <section class="build-group reveal" aria-labelledby="build-analysis">
+      <section class="build-group reveal" aria-labelledby="build-analysis" data-glass><span class="glass-pane" aria-hidden="true"></span>
         <p class="build-group__num">01 / Workflow</p>
         <h3 class="build-group__title" id="build-analysis">Portfolio analysis</h3>
         <div class="build-group__tools">
@@ -662,7 +665,7 @@
         </div>
       </section>
 
-      <section class="build-group reveal" aria-labelledby="build-validation">
+      <section class="build-group reveal" aria-labelledby="build-validation" data-glass><span class="glass-pane" aria-hidden="true"></span>
         <p class="build-group__num">02 / Workflow</p>
         <h3 class="build-group__title" id="build-validation">Data validation</h3>
         <div class="build-group__tools">
@@ -685,7 +688,7 @@
         </div>
       </section>
 
-      <section class="build-group reveal" aria-labelledby="build-coordination">
+      <section class="build-group reveal" aria-labelledby="build-coordination" data-glass><span class="glass-pane" aria-hidden="true"></span>
         <p class="build-group__num">03 / Workflow</p>
         <h3 class="build-group__title" id="build-coordination">Workflow coordination</h3>
         <div class="build-group__tools">
@@ -729,14 +732,14 @@
     </div>
 
     <div class="kit reveal">
-      <div class="kit__row">
+      <div class="kit__row" data-glass><span class="glass-pane" aria-hidden="true"></span>
         <div class="kit__cat">Languages</div>
         <div class="kit__items">
           <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">R</span>
           <span class="tag">MATLAB</span><span class="tag">VBA</span><span class="tag">CSS</span>
         </div>
       </div>
-      <div class="kit__row">
+      <div class="kit__row" data-glass><span class="glass-pane" aria-hidden="true"></span>
         <div class="kit__cat">Portfolio &amp; Risk</div>
         <div class="kit__items">
           <span class="tag">Portfolio Optimization</span><span class="tag">Tracking Error</span>
@@ -745,7 +748,7 @@
           <span class="tag">Benchmark Reconstitution</span>
         </div>
       </div>
-      <div class="kit__row">
+      <div class="kit__row" data-glass><span class="glass-pane" aria-hidden="true"></span>
         <div class="kit__cat">ML &amp; Statistics</div>
         <div class="kit__items">
           <span class="tag">Classification</span><span class="tag">Ensemble Methods</span>
@@ -754,7 +757,7 @@
           <span class="tag">Deep Learning</span><span class="tag">Quadratic Programming</span>
         </div>
       </div>
-      <div class="kit__row">
+      <div class="kit__row" data-glass><span class="glass-pane" aria-hidden="true"></span>
         <div class="kit__cat">Data &amp; Platforms</div>
         <div class="kit__items">
           <span class="tag">Bloomberg</span><span class="tag">FactSet</span><span class="tag">Refinitiv</span>
@@ -770,7 +773,7 @@
     </div>
 
     <div class="education">
-      <article class="education-card reveal">
+      <article class="education-card reveal" data-glass><span class="glass-pane" aria-hidden="true"></span>
         <p class="education-card__institution">Duke University</p>
         <div class="education-card__degree">
           <h3>MS, Statistical Science</h3>
@@ -783,7 +786,7 @@
         </p>
       </article>
 
-      <article class="education-card reveal">
+      <article class="education-card reveal" data-glass><span class="glass-pane" aria-hidden="true"></span>
         <p class="education-card__institution">University of North Carolina at Chapel Hill</p>
         <div class="education-card__degree">
           <h3>BA, Economics <span>&mdash; Highest Honors</span></h3>
@@ -803,9 +806,9 @@
     </div>
 
     <div class="stats stats--achievements reveal">
-      <div class="stat achievement"><div class="stat__val">2025</div><div class="stat__lab"><span>NYC Marathon</span><span>finisher</span></div></div>
-      <div class="stat achievement"><div class="stat__val">2024</div><div class="stat__lab"><span>Spartan Race</span><span>Trifecta medalist</span></div></div>
-      <div class="stat achievement"><div class="stat__val">2023</div><div class="stat__lab"><span>Savage Race</span><span>Syndicate medalist</span></div></div>
+      <div class="stat achievement" data-glass><span class="glass-pane" aria-hidden="true"></span><div class="stat__val">2025</div><div class="stat__lab"><span>NYC Marathon</span><span>finisher</span></div></div>
+      <div class="stat achievement" data-glass><span class="glass-pane" aria-hidden="true"></span><div class="stat__val">2024</div><div class="stat__lab"><span>Spartan Race</span><span>Trifecta medalist</span></div></div>
+      <div class="stat achievement" data-glass><span class="glass-pane" aria-hidden="true"></span><div class="stat__val">2023</div><div class="stat__lab"><span>Savage Race</span><span>Syndicate medalist</span></div></div>
     </div>
 
   </div>
@@ -849,9 +852,30 @@
 </main>
 
 <footer class="footer">
-  <div class="wrap footer__inner">
-    <span>&copy; <span id="year">2026</span> Fan Zhu</span>
-    <span>Built with HTML, CSS and JavaScript.</span>
+  <div class="wrap">
+    <section class="footer__disclosure" aria-labelledby="disclosure-title">
+      <h2 class="footer__label" id="disclosure-title">Disclosures</h2>
+      <div class="footer__note">
+        <p>
+          Personal portfolio and educational content. Views are my own and do not represent
+          or imply endorsement by any current or former employer.
+        </p>
+        <p>
+          Nothing here constitutes investment, legal or tax advice, a recommendation, or an
+          offer or solicitation to buy or sell securities. No investment advisory services
+          are offered through this site.
+        </p>
+        <p>
+          Animated backgrounds use synthetic data and simplified models, not live market data
+          or client holdings. Academic research results do not represent investment returns
+          or assure future predictive accuracy.
+        </p>
+      </div>
+    </section>
+    <div class="footer__inner">
+      <span>&copy; <span id="year">2026</span> Fan Zhu</span>
+      <span>Built with HTML, CSS and JavaScript.</span>
+    </div>
   </div>
 </footer>
 
