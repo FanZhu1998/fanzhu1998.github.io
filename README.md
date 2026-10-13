@@ -229,7 +229,7 @@ worth caching.
 
 ## The building-section background
 
-Behind "Tools that ended up in the daily workflow": the pipeline those tools
+Behind "Analytical systems for the daily workflow": the pipeline those tools
 run in, drawn as a Sankey — with the validation nodes drawn as the matrices of
 checks they are. Fake data, but a real pipeline shape: four sources (holdings,
 benchmarks, prices, corporate actions) → two validation matrices → reconcile,
