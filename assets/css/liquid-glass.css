@@ -7,6 +7,8 @@
   --glass-edge: rgba(225, 242, 255, 0.42);
   --glass-edge-low: rgba(159, 200, 241, 0.12);
   --glass-shade: rgba(0, 7, 20, 0.2);
+  --glass-spot: 170, 212, 255;   /* the pointer's light, as an r,g,b triplet */
+  --glass-rim: 240, 249, 255;    /* …and what the rim does with it */
   position: relative;
   isolation: isolate;
   border-radius: var(--glass-radius);
@@ -35,20 +37,43 @@
     0 8px 22px -15px var(--glass-shade);
 }
 
-/* A masked one-pixel reflection: sharp at every corner, no blurred halo. */
+/* The pointer's own light on the pane it is over: a soft pool under it, and
+   the rim catching it where it is nearest (below). main.js writes --mx / --my
+   on the tile and marks it .is-lit. --glass-lit is registered so the light
+   can come up and go down rather than switch; where @property is not
+   supported it switches, which is fine. Nothing here moves the tile or its
+   text. */
+@property --glass-lit { syntax: "<number>"; inherits: true; initial-value: 0; }
+.glass-pane { --glass-lit: 0; transition: --glass-lit 0.45s ease; }
+[data-glass].is-lit > .glass-pane { --glass-lit: 1; }
+.glass-pane::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(20rem circle at var(--mx, 50%) var(--my, 0%),
+    rgba(var(--glass-spot), calc(0.14 * var(--glass-lit, 0))), transparent 68%);
+}
+
+/* A masked one-pixel reflection: sharp at every corner, no blurred halo. The
+   first layer is the pointer's light on it, and is nothing until a tile is
+   lit. */
 .glass-pane::after {
   content: "";
   position: absolute;
   inset: 0;
   padding: 1px;
   border-radius: inherit;
-  background: linear-gradient(140deg,
-    rgba(245, 251, 255, 0.78) 0%,
-    var(--glass-edge) 12%,
-    var(--glass-edge-low) 38%,
-    rgba(200, 229, 255, 0.3) 58%,
-    var(--glass-edge-low) 76%,
-    rgba(237, 248, 255, 0.62) 100%);
+  background:
+    radial-gradient(13rem circle at var(--mx, 50%) var(--my, 0%),
+      rgba(var(--glass-rim), calc(0.95 * var(--glass-lit, 0))), transparent 62%),
+    linear-gradient(140deg,
+      rgba(245, 251, 255, 0.78) 0%,
+      var(--glass-edge) 12%,
+      var(--glass-edge-low) 38%,
+      rgba(200, 229, 255, 0.3) 58%,
+      var(--glass-edge-low) 76%,
+      rgba(237, 248, 255, 0.62) 100%);
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -111,6 +136,8 @@
   --glass-edge: rgba(64, 104, 142, 0.32);
   --glass-edge-low: rgba(48, 86, 124, 0.22);
   --glass-shade: rgba(30, 61, 91, 0.17);
+  --glass-spot: 23, 84, 143;
+  --glass-rim: 13, 59, 104;
 }
 
 @media (prefers-color-scheme: light) {
@@ -120,6 +147,8 @@
     --glass-edge: rgba(64, 104, 142, 0.32);
     --glass-edge-low: rgba(48, 86, 124, 0.22);
     --glass-shade: rgba(30, 61, 91, 0.17);
+    --glass-spot: 23, 84, 143;
+    --glass-rim: 13, 59, 104;
   }
 }
 
@@ -144,7 +173,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glass-pane::after { transition: none; }
+  .glass-pane, .glass-pane::after { transition: none; }
 }
 
 @media (forced-colors: active) {
@@ -156,5 +185,5 @@
     backdrop-filter: none;
     box-shadow: inset 0 0 0 1px CanvasText;
   }
-  .glass-pane::after { display: none; }
+  .glass-pane::before, .glass-pane::after { display: none; }
 }
